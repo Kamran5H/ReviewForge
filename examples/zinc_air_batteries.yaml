@@ -1,0 +1,57 @@
+# ReviewForge reference configuration: Aqueous Rechargeable Zinc-Air Batteries
+topic: "electrolyte and air-cathode stability in rechargeable aqueous zinc-air batteries"
+title: "Reporting Standards and Electrolyte Degradation in Rechargeable Aqueous Zinc-Air Batteries"
+authors: ["Muhammad Kamran Ashraf"]
+affiliation: "Department of Chemistry, Quaid-i-Azam University, Islamabad"
+corresponding: "chkamran32b@gmail.com"
+
+query: "rechargeable aqueous zinc air battery stability electrolyte"
+topic_terms: ["zinc-air", "Zn-air", "zinc air", "air cathode", "bifunctional electrocatalyst"]
+competing_terms: ["lithium-air", "Li-O2", "sodium-air", "proton exchange membrane fuel cell"]
+year_start: 2016
+year_end: 2026
+max_papers: 500
+apis: ["openalex", "semantic_scholar", "europepmc", "doaj", "core", "arxiv"]
+
+subsets:
+  - {name: "Retrieved corpus", min_topic_hits: 0}
+  - {name: "Primary zinc-air cell studies", min_topic_hits: 3, require_full_context: true, exclude_reviews: true}
+  - {name: "Reporting-standard subset", min_topic_hits: 2, require_full_context: true}
+
+screen_items:
+  - key: "feed_gas"
+    label: "Feed gas stated (ambient air vs pure O2 vs CO2-scrubbed)"
+    patterns: ["ambient air", "pure O2", "oxygen-saturated", "CO2-free", "scrubbed air"]
+    window: 200
+    context_terms: ["cell", "cycling", "discharge", "cathode"]
+    exclude_terms: ["calcined in air", "annealed in air"]
+  - key: "electrolyte_composition"
+    label: "Electrolyte molarity and zincate additive stated"
+    patterns: ["\\b6\\.?0?\\s*M\\s*KOH\\b", "Zn\\(Ac\\)2", "zinc acetate", "ZnO"]
+    window: 180
+    context_terms: ["electrolyte", "aqueous", "alkaline"]
+  - key: "current_density_and_areal_capacity"
+    label: "Both cycling current density and areal capacity per cycle stated"
+    patterns: ["mA\\s*cm-2", "mAh\\s*cm-2"]
+  - key: "carbonate_characterization"
+    label: "Post-mortem carbonate precipitation (XRD/FTIR/Raman) checked"
+    patterns: ["carbonate", "K2CO3", "KHCO3", "Zn5\\(CO3\\)2\\(OH\\)6", "hydrozincite"]
+
+validation_sample: 60
+validation_seed: 20240101
+
+sections:
+  - {number: "1", title: "Introduction", intent: "Establish the gap between catalyst half-cell metrics and full zinc-air pouch/flow cell lifetime.", evidence_keys: ["feed_gas"]}
+  - {number: "2", title: "Carbonation & Electrolyte Parasitics", intent: "Quantify CO2 ingression and carbonate passivation under ambient air vs pure O2.", evidence_keys: ["feed_gas", "carbonate_characterization"]}
+  - {number: "3", title: "Reporting Standards & Protocol Audit", intent: "Audit reporting rates of feed gas, areal capacity per cycle, and electrolyte volume.", evidence_keys: ["electrolyte_composition", "current_density_and_areal_capacity"]}
+  - {number: "4", title: "Methods", intent: "Full disclosure of lexical screen, proximity windows, and read-by-hand kappa validation.", evidence_keys: []}
+
+target_journal: "Journal of Power Sources"
+
+llm:
+  backend: "ollama"
+  model: "llama3.1"
+  base_url: "http://localhost:11434"
+  api_key_file: ""
+  temperature: 0.3
+  max_tokens: 4096

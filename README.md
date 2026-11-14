@@ -62,14 +62,24 @@ flowchart TD
 
 ```text
 ReviewForge/
-├── reviewforge/                # Core engine package
-│   ├── harvester/              # Multi-API scholarly paper crawlers
-│   ├── parser/                 # PDF layout parser and table extractor
-│   ├── matrix/                 # Quantitative data synthesis & metric matrix
-│   ├── synthesis/              # Draft assembly and section builder
-│   └── verifier/               # Citation integrity and claim verification
-├── examples/                   # Reference review configurations & outputs
-├── .gitignore                  # Python, SQLite & output cache exclusions
+├── reviewforge/                # Core reproducible review engine package
+│   ├── __main__.py             # CLI dispatcher (init, check, run, sample, score)
+│   ├── config.py               # Topic-agnostic YAML configuration schema & validation
+│   ├── scaffold.py             # Project directory & config.yaml scaffolding
+│   ├── harvest.py              # Multi-API scholarly corpus harvester (OpenAlex, S2, Crossref, arXiv)
+│   ├── textcache.py            # PDF full-text extraction & local cache index
+│   ├── screen.py               # Lexical screening with proximity windows & subset denominators
+│   ├── validate.py             # Seeded two-stage validation sampling, agreement & Cohen's kappa
+│   ├── resolve.py              # Fuzzy citation marker resolution & BibTeX diagnostics
+│   ├── stages.py               # LLM-in-the-loop comprehension & section drafting prompts
+│   ├── figures.py              # Publication-grade Matplotlib analytical figures
+│   ├── compile.py              # Manuscript compilation (DOCX / LaTeX / Markdown)
+│   ├── verify.py               # 11-principle build-gate verification suite
+│   └── pipeline.py             # Stage-by-stage audit-trailed pipeline orchestrator
+├── examples/                   # Reference YAML review configurations (e.g., zinc_air_batteries.yaml)
+├── tests/                      # Automated unit test suite for config, screen, validation & verifier
+├── pyproject.toml              # Package metadata & entrypoints
+├── requirements.txt            # Runtime dependencies
 └── LICENSE                     # Open-source MIT License
 ```
 
@@ -90,8 +100,21 @@ pip install -r requirements.txt
 
 ### Run Review Pipeline
 ```bash
-# Execute harvesting for a configured topic
-python -m reviewforge.run --config examples/zinc_air_batteries.yaml
+# 1. Scaffold a new review project and validate its YAML configuration
+python -m reviewforge init my_review
+python -m reviewforge check my_review
+
+# 2. Execute individual audit-trailed pipeline stages
+python -m reviewforge run my_review --stage harvest
+python -m reviewforge run my_review --stage cache
+python -m reviewforge run my_review --stage screen
+
+# 3. Validate the automated screen by reading a seeded sample and scoring Cohen's kappa
+python -m reviewforge sample my_review
+python -m reviewforge score my_review
+
+# 4. Run the 11-principle verification gate
+python -m reviewforge run my_review --stage verify
 ```
 
 ---
@@ -115,7 +138,7 @@ Copyright (c) 2024-2026 **Kamran Ashraf**.
 *AI Systems Architect • Computational Physical Chemist • Automation Pioneer*
 
 [![Developer Profile](https://img.shields.io/badge/GitHub-Kamran5H-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Kamran5H)
-[![Developer Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Website-00F2FE?style=flat-square&logo=vercel&logoColor=black)](https://kamran5h.github.io/Portfolio/)
+[![Developer Portfolio](https://img.shields.io/badge/Portfolio-Visit%20Website-00F2FE?style=flat-square&logo=vercel&logoColor=black)](https://kamranashraf.is-a.dev)
 [![Contact Email](https://img.shields.io/badge/Email-chkamran32b%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:chkamran32b@gmail.com)
 
 </div>
