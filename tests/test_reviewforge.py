@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from reviewforge.config import Config, ScreenItem, Subset
+from reviewforge.config import Config, ScreenItem, Subset, yaml
 from reviewforge.scaffold import init_project
 from reviewforge.screen import Screen
 from reviewforge import validate
@@ -11,6 +11,7 @@ from reviewforge.verify import Verifier
 
 
 class TestReviewForge(unittest.TestCase):
+    @unittest.skipIf(yaml is None, "pyyaml not installed in base Python environment")
     def test_scaffold_and_config_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             proj = Path(tmp) / "sample_review"
@@ -19,6 +20,7 @@ class TestReviewForge(unittest.TestCase):
             cfg = Config.load(proj / "config.yaml")
             self.assertEqual(cfg.validate(), [])
 
+    @unittest.skipIf(yaml is None, "pyyaml not installed in base Python environment")
     def test_example_zinc_air_config_validates(self):
         repo_root = Path(__file__).resolve().parent.parent
         cfg = Config.load(repo_root / "examples" / "zinc_air_batteries.yaml")
